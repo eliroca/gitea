@@ -190,6 +190,7 @@ func TestRender_links(t *testing.T) {
 		{`[link](https://example.com)`, `<p><a href="https://example.com" rel="nofollow">link</a></p>`},
 		{`[link](mailto:test@example.com)`, `<p><a href="mailto:test@example.com" rel="nofollow">link</a></p>`},
 		{`[link](javascript:xss)`, `<p>link</p>`},
+		{`![status in TW](https://br.opensuse.org/status/openSUSE:Tumbleweed/nodejs22/standard)`, `<p><object data="https://br.opensuse.org/status/openSUSE:Tumbleweed/nodejs22/standard" type="image/svg+xml" aria-label="status in TW"></object></p>`},
 
 		// Test that should *not* be turned into URL
 		{"www.example.com", `<p>www.example.com</p>`},

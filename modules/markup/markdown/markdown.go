@@ -94,6 +94,7 @@ func specializedMarkdown() (goldmark.Markdown, *internal.RenderVarMutable[intern
 				gmutil.Prioritized(NewHTMLRenderer(internalVar), 10),
 				gmutil.Prioritized(extension.NewStrikethroughHTMLRenderer(), 500),
 				gmutil.Prioritized(extension.NewTableHTMLRenderer(extension.WithTableCellAlignMethod(extension.TableCellAlignAttribute)), 500),
+				gmutil.Prioritized(newObjectImageRenderer(), 500),
 			),
 		),
 	), internalVar

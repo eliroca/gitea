@@ -41,6 +41,11 @@ func GetDefaultSanitizer() *Sanitizer {
 		}
 		defaultSanitizer.defaultPolicy = defaultSanitizer.createDefaultPolicy()
 		defaultSanitizer.descriptionPolicy = defaultSanitizer.createRepoDescriptionPolicy()
+
+		defaultSanitizer.defaultPolicy.AllowElements("object")
+		defaultSanitizer.defaultPolicy.AllowAttrs("data").Matching(regexp.MustCompile(`^https://(br|buildresults|gitexplorer)\.(opensuse\.org|suse\.de)/.*$`)).OnElements("object")
+		defaultSanitizer.defaultPolicy.AllowAttrs("type").Matching(regexp.MustCompile(`^image/svg\+xml$`)).OnElements("object")
+		defaultSanitizer.defaultPolicy.AllowAttrs("aria-label").OnElements("object")
 	})
 	return defaultSanitizer
 }

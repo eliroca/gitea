@@ -92,6 +92,14 @@ func GetCompareInfo(ctx context.Context, bh CompareBaseHead, directComparison, f
 	}
 	ci.CompareBase = util.Iif(directComparison, ci.BaseCommitID, ci.MergeBase)
 
+	mergeBaseErr := false
+	if ci.CompareBase == "" && !directComparison {
+		// Fall back to base commit for diff context, and use head-only commit listing below.
+		mergeBaseErr = true
+		ci.CompareBase = ci.BaseCommitID
+		ci.CompareSeparator = ".."
+	}
+
 	if ci.CompareBase == "" {
 		return ci, nil
 	}
@@ -102,7 +110,11 @@ func GetCompareInfo(ctx context.Context, bh CompareBaseHead, directComparison, f
 		// which is different from the meaning of "..." in git diff (where it implies diffing from the merge base).
 		// For listing PR commits, we must use merge-base..head to include only the commits introduced by the head branch.
 		// Otherwise, commits newly pushed to the base branch would also be included, which is incorrect.
-		ci.Commits, err = bh.HeadGitRepo.ShowPrettyFormatLogToList(ctx, ci.CompareBase+".."+ci.HeadCommitID)
+		logRange := ci.CompareBase + ".." + ci.HeadCommitID
+		if mergeBaseErr {
+			logRange = ci.HeadCommitID
+		}
+		ci.Commits, err = bh.HeadGitRepo.ShowPrettyFormatLogToList(ctx, logRange)
 		if err != nil {
 			return ci, fmt.Errorf("ShowPrettyFormatLogToList: %w", err)
 		}

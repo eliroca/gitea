@@ -41,6 +41,10 @@ func (repo *Repository) GetDiffNumChangedFiles(ctx context.Context, base, head s
 		}
 		return nil
 	})
+	if err != nil && !directComparison {
+		// For unrelated histories, `git diff A...B` fails; fallback to direct comparison.
+		return repo.GetDiffNumChangedFiles(ctx, base, head, true)
+	}
 	return count, err
 }
 

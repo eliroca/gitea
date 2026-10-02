@@ -32,6 +32,10 @@ func DownloadDiffOrPatch(ctx context.Context, pr *issues_model.PullRequest, w io
 	defer gitRepo.Close()
 
 	compareArg := pr.MergeBase + "..." + pr.GetGitHeadRefName()
+	if pr.MergeBase == "" {
+		// If there is no merge-base, compare base..head directly (unrelated histories).
+		compareArg = pr.BaseBranch + ".." + pr.GetGitHeadRefName()
+	}
 	switch {
 	case patch:
 		err = gitRepo.GetPatch(ctx, compareArg, w)
@@ -42,6 +46,20 @@ func DownloadDiffOrPatch(ctx context.Context, pr *issues_model.PullRequest, w io
 	}
 
 	if err != nil {
+		// Retry with direct range if there is no merge-base (unrelated histories).
+		compareArg = pr.BaseBranch + ".." + pr.GetGitHeadRefName()
+		var retryErr error
+		switch {
+		case patch:
+			retryErr = gitRepo.GetPatch(ctx, compareArg, w)
+		case binary:
+			retryErr = gitRepo.GetDiffBinary(ctx, compareArg, w)
+		default:
+			retryErr = gitRepo.GetDiff(ctx, compareArg, w)
+		}
+		if retryErr == nil {
+			return nil
+		}
 		log.Error("unable to get patch file from %s to %s in %s Error: %v", pr.MergeBase, pr.HeadBranch, pr.BaseRepo.FullName(), err)
 		return fmt.Errorf("unable to get patch file from %s to %s in %s Error: %w", pr.MergeBase, pr.HeadBranch, pr.BaseRepo.FullName(), err)
 	}

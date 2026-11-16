@@ -152,6 +152,10 @@ func (*NullNotifier) RenameRepository(ctx context.Context, doer *user_model.User
 func (*NullNotifier) TransferRepository(ctx context.Context, doer *user_model.User, repo *repo_model.Repository, oldOwner *user_model.User) {
 }
 
+// ReparentRepository places a place holder function
+func (*NullNotifier) ReparentRepository(ctx context.Context, doer *user_model.User, repo, target *repo_model.Repository) {
+}
+
 func (*NullNotifier) SyncPushCommits(ctx context.Context, pusher *user_model.User, repo *repo_model.Repository, opts *repository.PushUpdateOptions, commits *repository.PushCommits) {
 }
 

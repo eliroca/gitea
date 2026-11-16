@@ -48,15 +48,11 @@ func isRoutePathExpensive(routePattern string) bool {
 		"/{username}/{reponame}/compare/",
 		"/{username}/{reponame}/graph",
 		"/{username}/{reponame}/media/",
-		"/{username}/{reponame}/raw/",
-		"/{username}/{reponame}/rss/branch/",
 		"/{username}/{reponame}/src/",
 
 		// issue & PR related (no trailing slash)
 		"/{username}/{reponame}/issues",
 		"/{username}/{reponame}/{type:issues}",
-		"/{username}/{reponame}/pulls",
-		"/{username}/{reponame}/{type:pulls}",
 
 		// wiki
 		"/{username}/{reponame}/wiki/",

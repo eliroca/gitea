@@ -50,15 +50,12 @@ func isRoutePathExpensive(routePattern string) bool {
 		"/{username}/{reponame}/commits/",
 		"/{username}/{reponame}/compare/",
 		"/{username}/{reponame}/graph",
-		"/{username}/{reponame}/rss/branch/",
 		"/{username}/{reponame}/src/",
 
 		// issue & PR related (no trailing slash)
 		// because it would cause heavy database queries, and PR pages need to load a lot of git data
 		"/{username}/{reponame}/issues",
 		"/{username}/{reponame}/{type:issues}",
-		"/{username}/{reponame}/pulls",
-		"/{username}/{reponame}/{type:pulls}",
 
 		// wiki
 		"/{username}/{reponame}/wiki/",
